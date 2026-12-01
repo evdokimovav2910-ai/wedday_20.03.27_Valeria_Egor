@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Валерия и Егор — 20.03.2027</title>
+<meta property="og:title" content="Валерия и Егор — свадьба 20.03.2027">
+<meta property="og:description" content="Приглашение на нашу свадьбу">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'%3E%3Cpath d='M50 88 C20 66 4 46 4 28 C4 14 15 4 28 4 C38 4 46 10 50 18 C54 10 62 4 72 4 C85 4 96 14 96 28 C96 46 80 66 50 88Z' fill='%2333506e' stroke='%23fff4bb' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#33506e; --wine-d:#27405c; --wine-l:#4a6b8f;
+  --wine-accent:#3d5b7d;
+  --lemon:#fff4bb; --lemon-l:#fffae2;
+  --blue:#aacff1; --blue-d:#7da9da;
+  --cream:#fdf9e0; --white:#fffdf8;
+  --gold:#c9a54d; --gold-l:#e3c47e;
+  --script:'Great Vibes','Segoe Script','Brush Script MT',cursive;
+  --script-curly:'Pinyon Script','Great Vibes',cursive;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{position:relative;margin:0;font-family:var(--serif);font-size:clamp(1.1rem,1rem + .5vw,1.4rem);color:var(--wine);line-height:1.5;
+  background:var(--lemon);
+  overflow-x:hidden}
+section{position:relative;width:100%;padding:clamp(3rem,7vw,6rem) clamp(1.2rem,4vw,3rem);overflow:hidden}
+.wrap{max-width:900px;margin:0 auto;position:relative;z-index:3}
+h2{font-family:var(--script);font-weight:400;font-size:clamp(3rem,2rem + 6vw,6rem);line-height:1.1;margin:0 0 .6rem;text-align:center}
+
+/* Орнамент под заголовком */
+.ornament{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:0 auto 1.6rem;width:min(78%,460px)}
+.ornament .line{flex:1;height:0;border-top:1px solid currentColor;opacity:.5;position:relative}
+.ornament .line::after{content:"";position:absolute;top:-2px;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.7}
+.ornament .line.l::after{right:0}
+.ornament .line.r::after{left:0}
+.ornament .rosette{width:26px;height:auto;flex:0 0 auto;opacity:.85}
+.burgundy .ornament{color:var(--wine)}
+.striped .ornament{color:var(--wine)}
+
+/* Ровные лимонные секции: «План дня», «Дресс-код» — здесь парят сердечки */
+.burgundy{background:transparent;color:var(--wine)}
+.burgundy h2{color:var(--wine)}
+
+/* Полосатые секции: ОДИНАКОВАЯ полоска во всех полосатых блоках,
+   шаг и толщина как в блоке-пригласительном: 26px лимон + 26px голубой */
+.hero,
+.invite,
+.striped,
+.foot{
+  background:repeating-linear-gradient(90deg,var(--lemon) 0,var(--lemon) 26px,var(--blue) 26px,var(--blue) 52px);
+}
+
+/* Текстура пергамента на карточках и пригласительном */
+.frame, .details .wrap{
+  background-color:var(--cream);
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(201,165,77,.08) 0 1px, transparent 2px),
+    radial-gradient(circle at 70% 60%, rgba(51,80,110,.05) 0 1px, transparent 2px),
+    radial-gradient(circle at 40% 80%, rgba(201,165,77,.06) 0 1px, transparent 2px);
+  background-size:14px 14px, 18px 18px, 22px 22px;
+}
+
+/* Рамка сайта — видна и на мобильных */
+.site-frame{position:absolute;inset:clamp(6px,1.2vw,14px);bottom:auto;height:calc(100% - clamp(12px,2.4vw,28px));border:1px solid var(--wine);pointer-events:none;z-index:50;box-shadow:0 0 0 1px rgba(255,253,248,.4)}
+.site-frame::before{content:"";position:absolute;inset:4px;border:1px dotted var(--wine-l);opacity:.9}
+.site-frame svg.corner{position:absolute;width:clamp(44px,8vw,84px);height:auto;display:block}
+.site-frame .c1{top:-2px;left:-2px}
+.site-frame .c2{top:-2px;right:-2px;transform:scaleX(-1)}
+.site-frame .c3{bottom:-2px;left:-2px;transform:scaleY(-1)}
+.site-frame .c4{bottom:-2px;right:-2px;transform:scale(-1,-1)}
+
+/* ===== ДЕКОР: цветы =====
+   «Именные» цветки: арка, табличка и буква «e» в save the date. */
+.deco-flower{position:absolute;pointer-events:none;z-index:4;filter:drop-shadow(0 3px 5px rgba(39,64,92,.18))}
+.fl-arch{top:-16px;right:8%;width:clamp(34px,7vw,46px);height:auto;transform:rotate(20deg)}
+.frame .fl-plaque{top:-20px;right:-16px;width:clamp(36px,5.5vw,48px);height:auto;transform:rotate(-14deg)}
+.save{display:inline-block;position:relative}
+.save-tail{position:relative;display:inline-block}
+.fl-letter{top:-.6em;left:50%;width:.6em;height:auto;transform:translateX(-45%) rotate(24deg);z-index:2}
+
+/* Парящие цветы по всему сайту: под текстом, не перехватывают клики.
+   Позиции рассчитывает скрипт — равномерно, «дрожащей сеткой». */
+.deco-flowers-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.deco-f{
+  position:absolute;
+  transform:rotate(var(--rot,0deg));
+  animation:sway ease-in-out infinite alternate;
+  will-change:transform;
+  filter:drop-shadow(0 2px 4px rgba(39,64,92,.12));
+}
+@keyframes sway{
+  from{transform:rotate(var(--rot,0deg)) translateY(0)}
+  to{transform:rotate(var(--rot,0deg)) translateY(-12px)}
+}
+
+/* Бантик */
+.deco-bow{width:clamp(72px,12vw,98px);height:auto;display:block;margin:0 auto .2rem;color:var(--wine)}
+
+/* ===== HERO — арка на полосках ===== */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:clamp(3rem,7vw,5rem) clamp(1.2rem,4vw,3rem);
+}
+.hero-arch{
+  width:min(88%,460px);
+  background:var(--cream);
+  border:1.5px solid var(--blue-d);
+  border-radius:50% 50% 0 0 / 34% 34% 0 0;
+  padding:clamp(2.2rem,6vw,3.6rem) clamp(1.4rem,5vw,2.6rem) clamp(2rem,5vw,3rem);
+  display:flex;flex-direction:column;align-items:center;gap:clamp(.9rem,2.5vw,1.5rem);
+  box-shadow:0 18px 40px rgba(39,64,92,.22);
+  position:relative;z-index:2;
+}
+.hero-arch::before{content:"";position:absolute;inset:10px;border:1px dotted var(--blue-d);opacity:.5;border-radius:48% 48% 0 0 / 32% 32% 0 0;pointer-events:none}
+
+/* Кружевное сердце — голубое, с ажурными краями, бьётся */
+.heart-sm{width:min(48%,180px);height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(51,80,110,.18));animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+}
+
+/* Имена — курсивом, амперсанд рукописный голубой */
+.names{display:flex;flex-direction:column;align-items:center;line-height:1.02}
+.names .nm{
+  font-family:var(--serif);font-weight:500;font-style:italic;text-transform:uppercase;
+  font-size:clamp(2.4rem,1.4rem + 4.5vw,4.4rem);
+  letter-spacing:.08em;color:var(--wine);
+}
+.names .amp{
+  font-family:var(--script);
+  font-size:clamp(2.6rem,1.6rem + 4.5vw,5rem);
+  color:var(--blue-d);
+  margin:-.28em 0;line-height:1;
+}
+
+/* Строка «МАРТ | 20 | 16:30» */
+.date-row{display:flex;align-items:flex-end;justify-content:center;gap:clamp(1rem,4vw,2.2rem);margin-top:.4rem;width:100%}
+.date-row .cell{flex:1;display:flex;flex-direction:column;justify-content:center}
+.date-row .lbl{
+  font-family:var(--serif);font-weight:600;text-transform:uppercase;
+  font-size:clamp(1.05rem,.85rem + .8vw,1.5rem);
+  letter-spacing:.22em;color:var(--blue-d);
+  padding:.35rem 0;text-align:center;
+  border-top:1px solid var(--blue-d);border-bottom:1px solid var(--blue-d);
+}
+.date-row .lbl.time{letter-spacing:.1em}
+.date-row .day{
+  font-family:var(--serif);font-weight:500;line-height:1;
+  font-size:clamp(4rem,2.6rem + 7vw,7rem);
+  color:var(--blue);
+  font-variant-numeric:lining-nums;white-space:nowrap;
+}
+
+/* Рукописная подпись внизу арки */
+.hero-line{font-family:var(--script);font-size:clamp(1.9rem,1.3rem + 2.5vw,3rem);color:var(--wine);margin-top:.2rem}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ИНВАЙТ */
+.frame{max-width:640px;margin:0 auto;padding:clamp(1.2rem,4vw,2.6rem);text-align:center;border:10px double var(--blue-d);outline:2px solid var(--white);outline-offset:-4px;box-shadow:0 0 0 6px var(--white),0 0 0 8px var(--lemon),0 18px 40px rgba(39,64,92,.35);border-radius:6px;position:relative;z-index:3}
+.frame::before{content:"";position:absolute;inset:6px;border:1px dashed var(--blue-d);pointer-events:none;border-radius:3px}
+.frame h2{font-size:clamp(2.6rem,1.6rem + 5vw,4.4rem);margin-bottom:.4rem}
+.frame p.lead{margin:0 auto 1.6rem;max-width:34ch;font-size:clamp(1.1rem,1rem + .6vw,1.4rem);font-weight:500}
+.cal{max-width:420px;margin:0 auto}
+.cal .month{font-size:clamp(1.4rem,1.2rem + 1vw,1.9rem);letter-spacing:.3em;text-transform:uppercase;border-bottom:1px solid var(--wine);padding-bottom:.3rem;margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.grid .dow{font-size:clamp(.8rem,.7rem + .4vw,1rem);color:var(--wine-l);letter-spacing:.05em;padding-bottom:.2rem}
+.grid .d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(1rem,.9rem + .6vw,1.35rem);font-weight:600;position:relative}
+.grid .d.empty{visibility:hidden}
+.grid .d.mark{color:#fff}
+.grid .d.mark svg{position:absolute;width:128%;height:128%;left:-14%;top:-12%;z-index:0;filter:drop-shadow(0 2px 3px rgba(39,64,92,.35));transform-origin:center;animation:heartbeat 1.6s ease-in-out infinite}
+.grid .d.mark span{position:relative;z-index:1;margin-top:-2px}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  14%{transform:scale(1.12)}
+  28%{transform:scale(1)}
+  42%{transform:scale(1.12)}
+  56%{transform:scale(1)}
+}
+/* save the date — толстая обводка по контуру букв */
+.save{font-family:var(--script);font-size:clamp(2rem,1.4rem + 3vw,3rem);margin-top:1.2rem;color:var(--wine);-webkit-text-stroke:1.6px var(--wine);paint-order:stroke fill;text-shadow:0 0 1px var(--wine)}
+
+/* ТАЙМЛАЙН */
+.timeline{list-style:none;margin:0 auto;padding:0;max-width:600px;position:relative;z-index:3}
+.timeline::before{content:"";position:absolute;left:calc(clamp(5.4rem,22vw,8rem) + 12px + 1.4rem);top:8px;bottom:8px;width:1px;background:linear-gradient(var(--wine),var(--wine-l),var(--wine))}
+.timeline li{display:flex;align-items:center;gap:1.4rem;padding:1.1rem 0;position:relative}
+.timeline .t{flex:0 0 clamp(5.4rem,22vw,8rem);text-align:right;font-size:clamp(2rem,1.4rem + 3vw,3.2rem);font-weight:500;line-height:1;color:var(--wine);font-variant-numeric:lining-nums}
+.timeline .dot{flex:0 0 24px;height:24px;display:flex;align-items:center;justify-content:center;z-index:1}
+.timeline .dot i{width:14px;height:14px;border-radius:50%;background:var(--wine-l);border:2px solid var(--white);box-shadow:0 0 0 4px var(--lemon-l)}
+.timeline .e{font-family:var(--script);font-style:italic;font-size:clamp(1.5rem,1.2rem + 1.4vw,2.2rem);color:var(--wine);flex:1;min-width:0;line-height:1.15}
+
+/* МЕСТО */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(1.2rem,3vw,2rem);max-width:900px;margin:0 auto}
+.card{background:linear-gradient(160deg,#fdf9e0,#f7f0d3);border:8px double var(--blue-d);border-radius:60px / 40px;padding:clamp(1.6rem,4vw,2.4rem) 1.4rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.6rem;box-shadow:0 0 0 3px var(--white),0 14px 30px rgba(39,64,92,.3);color:var(--wine-d);transition:transform .3s ease,box-shadow .3s ease;position:relative}
+.card::before{content:"";position:absolute;inset:10px;border:1px solid rgba(125,169,218,.55);border-radius:52px / 32px;pointer-events:none}
+.card:hover{transform:translateY(-4px);box-shadow:0 0 0 3px var(--white),0 20px 40px rgba(39,64,92,.4)}
+.card .kind{font-style:italic;font-size:clamp(1.15rem,1rem + .6vw,1.4rem)}
+.card h3{font-family:var(--script);font-weight:400;font-size:clamp(2rem,1.5rem + 2vw,2.8rem);margin:0;line-height:1.15}
+.card .addr{margin:0 0 .8rem;max-width:26ch;font-weight:500}
+.btn{display:inline-block;margin-top:auto;padding:.75rem 1.8rem;border:1.5px solid var(--wine-d);color:var(--wine-d);text-decoration:none;font-family:var(--serif);font-weight:600;font-size:1.1rem;letter-spacing:.05em;border-radius:8px;background:transparent;transition:background .25s,color .25s,transform .25s,box-shadow .25s}
+.btn:hover,.btn:focus-visible{background:var(--wine);color:var(--lemon);transform:translateY(-2px);box-shadow:0 6px 14px rgba(39,64,92,.35);outline:none}
+
+/* ДРЕСС-КОД */
+.dress p{text-align:center;max-width:620px;margin:0 auto 2.5rem;font-size:clamp(1.15rem,1rem + .7vw,1.5rem);font-weight:500}
+.mono-wrap{display:flex;justify-content:center;position:relative;padding-top:60px;z-index:3}
+.mono-wrap .ribbon{position:absolute;top:0;left:50%;transform:translateX(-50%);width:110px;height:80px}
+.mono{width:min(78vw,340px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--cream) 0 62%,#f7f0d3 100%);border:14px solid var(--wine);outline:3px solid var(--lemon);outline-offset:-8px;box-shadow:0 0 0 4px var(--lemon-l),0 0 0 7px var(--blue-d),0 16px 30px rgba(39,64,92,.35),inset 0 0 0 6px var(--cream),inset 0 0 0 7px var(--blue-d);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;animation:float 6s ease-in-out infinite alternate}
+.mono span{
+  font-family:var(--script);
+  font-style:normal;
+  font-weight:400;
+  font-size:clamp(3.5rem,13vw,5.5rem);
+  line-height:1;
+  color:var(--wine);
+  white-space:nowrap;
+  padding-bottom:0.1em;
+}
+@keyframes float{
+  0%{transform:translate(0,0) rotate(-3deg)}
+  100%{transform:translate(15px,-10px) rotate(3deg)}
+}
+
+/* БЕГУЩАЯ СТРОКА */
+.ticker{background:var(--lemon);color:var(--wine);overflow:hidden;white-space:nowrap;padding:.8rem 0;border-top:1px solid var(--wine);border-bottom:1px solid var(--wine);font-size:clamp(1rem,.9rem + .5vw,1.3rem);letter-spacing:.08em;position:relative;z-index:3}
+.ticker div{display:inline-flex;animation:tick 30s linear infinite}
+.ticker div span{display:inline-block;padding-right:.5rem}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ДЕТАЛИ */
+.details .wrap{max-width:720px;padding:clamp(1.5rem,5vw,3rem);border-radius:6px;box-shadow:0 10px 30px rgba(39,64,92,.2);position:relative;z-index:3}
+.details .wrap::before{content:"";position:absolute;inset:12px;border:1px solid rgba(201,165,77,.4);border-radius:4px;pointer-events:none}
+.details h3{font-family:var(--script);font-weight:400;font-size:clamp(2.4rem,1.8rem + 3vw,3.4rem);margin:1rem 0 .2rem;line-height:1.1;text-align:center}
+.details p{margin:0 0 1rem;font-weight:500;text-align:center}
+
+/* ПОДВАЛ */
+.foot{color:var(--wine);text-align:center;padding:2.2rem 1rem;position:relative}
+.foot .rosette{width:40px;height:auto;color:var(--wine);opacity:.9;display:block;margin:0 auto .4rem;position:relative;z-index:3}
+.foot .rsvp-note{font-family:var(--script-curly);font-size:clamp(1.4rem,1rem + 2vw,2.1rem);color:var(--wine);margin-bottom:.2rem;line-height:1.3;position:relative;z-index:3}
+.foot .s{font-family:var(--script-curly);font-size:clamp(2rem,1.5rem + 2.5vw,3rem);color:var(--wine);position:relative;z-index:3}
+.foot small{font-size:1.05rem;letter-spacing:.2em;color:var(--wine-d);position:relative;z-index:3}
+
+/* РАЗДЕЛИТЕЛЬ (без цветов — только сердечки) */
+.section-divider{
+  display:flex;align-items:center;justify-content:center;
+  gap:clamp(10px,3vw,24px);
+  padding:clamp(30px,6vw,60px) clamp(1.2rem,4vw,3rem);
+  background:transparent;position:relative;z-index:10;overflow:hidden;
+}
+.section-divider .line{flex-grow:1;height:1px;background:var(--wine);opacity:.6;position:relative;z-index:2}
+.section-divider .hearts{display:flex;gap:clamp(8px,2vw,16px);color:var(--wine);position:relative;z-index:2}
+.section-divider .hearts svg{width:clamp(18px,4vw,28px);height:auto;display:block}
+
+/* ПАРЯЩИЕ СЕРДЕЧКИ: контур без заливки, синий как разделители */
+.deco-hearts-layer{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:1;
+}
+.deco-heart{
+  position:absolute;
+  width:20px;
+  height:auto;
+  color:var(--wine);
+  opacity:.35;
+  animation:drift ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes drift{
+  0%{transform:translateY(0) rotate(-10deg)}
+  50%{transform:translateY(-12px) rotate(0deg)}
+  100%{transform:translateY(-24px) rotate(10deg)}
+}
+
+/* ===== МОБИЛЬНАЯ АДАПТАЦИЯ =====
+   Полоски и рамка остаются как на компьютере. */
+@media (max-width:768px){
+  section{padding:2.4rem 1rem}
+
+  /* Арка выше, но не шире: выросли вертикальные отступы, зазор и минимальная высота */
+  .hero{min-height:94vh;padding:2.2rem 1rem}
+  .hero-arch{
+    width:min(94%,420px);
+    padding:3.2rem 1.1rem 2.6rem;
+    gap:1.3rem;
+    min-height:min(80vh,640px);
+    justify-content:center;
+  }
+  .hero-arch::before{inset:7px}
+  .fl-arch{top:-12px;right:6%;width:34px}
+  .heart-sm{width:min(44%,140px)}
+  .names .nm{font-size:clamp(1.7rem,7.5vw,2.6rem)}
+  .names .amp{font-size:clamp(1.9rem,8vw,2.9rem)}
+  .date-row{gap:.6rem}
+  .date-row .lbl{letter-spacing:.14em;font-size:.9rem;padding:.3rem 0}
+  .date-row .day{font-size:clamp(3rem,12vw,4.4rem)}
+  .hero-line{font-size:clamp(1.7rem,7vw,2.4rem)}
+
+  .frame{border-width:7px;padding:1.3rem 1rem;box-shadow:0 0 0 4px var(--white),0 0 0 6px var(--lemon),0 12px 26px rgba(39,64,92,.3)}
+  .frame h2{font-size:2.2rem}
+  .frame .fl-plaque{top:-16px;right:-10px;width:34px}
+  .cal{max-width:100%}
+
+  .timeline .t{font-size:1.9rem;flex-basis:4.6rem}
+  .timeline .e{font-size:1.5rem}
+  .timeline li{gap:.8rem}
+
+  .cards{grid-template-columns:1fr}
+
+  .mono-wrap{padding-top:44px}
+  .mono-wrap .ribbon{width:82px;height:60px}
+  .mono{width:min(84vw,320px);border-width:11px}
+  .mono span{font-size:clamp(2.6rem,11vw,3.8rem)}
+
+  .details .wrap{padding:1.4rem 1.1rem}
+
+  .foot .rsvp-note{font-size:1.5rem}
+  .foot .s{font-size:2.1rem}
+
+  .section-divider{padding:1.6rem 1rem}
+  .ticker{font-size:.95rem;padding:.6rem 0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .ticker div,.grid .d.mark svg,.heart-sm,.mono,.deco-heart,.deco-f{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="site-frame" aria-hidden="true">
+  <svg class="corner c1" viewBox="0 0 80 80"><use href="#corner"/></svg>
+  <svg class="corner c2" viewBox="0 0 80 80"><use href="#corner"/></svg>
+  <svg class="corner c3" viewBox="0 0 80 80"><use href="#corner"/></svg>
+  <svg class="corner c4" viewBox="0 0 80 80"><use href="#corner"/></svg>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="corner" fill="none" stroke="#33506e" stroke-width="1.6" stroke-linecap="round">
+      <path d="M3 3 H60 M3 3 V60"/>
+      <path d="M10 10 H40 C52 10 54 22 46 24 C40 25 38 18 43 17"/>
+      <path d="M10 10 V40 C10 52 22 54 24 46 C25 40 18 38 17 43"/>
+      <path d="M16 16 C28 20 34 28 34 40 M16 16 C20 28 28 34 40 34"/>
+      <circle cx="16" cy="16" r="3" fill="#33506e"/>
+    </g>
+    <g id="rosette" fill="none" stroke="currentColor" stroke-width="1.2">
+      <circle cx="13" cy="13" r="3" fill="currentColor" stroke="none"/>
+      <ellipse cx="13" cy="5" rx="2.2" ry="3.6"/>
+      <ellipse cx="13" cy="21" rx="2.2" ry="3.6"/>
+      <ellipse cx="5" cy="13" rx="3.6" ry="2.2"/>
+      <ellipse cx="21" cy="13" rx="3.6" ry="2.2"/>
+      <ellipse cx="7.2" cy="7.2" rx="2" ry="3.2" transform="rotate(-45 7.2 7.2)"/>
+      <ellipse cx="18.8" cy="7.2" rx="2" ry="3.2" transform="rotate(45 18.8 7.2)"/>
+      <ellipse cx="7.2" cy="18.8" rx="2" ry="3.2" transform="rotate(45 7.2 18.8)"/>
+      <ellipse cx="18.8" cy="18.8" rx="2" ry="3.2" transform="rotate(-45 18.8 18.8)"/>
+    </g>
+    <!-- СИНИЙ цветок: голубые лепестки, тёмно-синяя серединка -->
+    <g id="flower-blue">
+      <g fill="#aacff1" stroke="#7da9da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="32" cy="15" rx="7.5" ry="11"/>
+        <ellipse cx="32" cy="15" rx="7.5" ry="11" transform="rotate(72 32 32)"/>
+        <ellipse cx="32" cy="15" rx="7.5" ry="11" transform="rotate(144 32 32)"/>
+        <ellipse cx="32" cy="15" rx="7.5" ry="11" transform="rotate(216 32 32)"/>
+        <ellipse cx="32" cy="15" rx="7.5" ry="11" transform="rotate(288 32 32)"/>
+      </g>
+      <circle cx="32" cy="32" r="6" fill="#33506e"/>
+      <circle cx="32" cy="32" r="9" fill="none" stroke="#7da9da" stroke-width="1.4"/>
+    </g>
+    <!-- ЖЁЛТО-СИНИЙ цветок: лимонные лепестки, синяя серединка и синий контур -->
+    <g id="flower-blueyellow">
+      <g fill="#fff4bb" stroke="#7da9da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="32" cy="15" rx="7.5" ry="11"/>
+        <ellipse cx="32" cy="15" rx="7.5" ry="11" transform="rotate(72 32 32)"/>
+        <ellipse cx="32" cy="15" rx="7.5" ry="11" transform="rotate(144 32 32)"/>
+        <ellipse cx="32" cy="15" rx="7.5" ry="11" transform="rotate(216 32 32)"/>
+        <ellipse cx="32" cy="15" rx="7.5" ry="11" transform="rotate(288 32 32)"/>
+      </g>
+      <circle cx="32" cy="32" r="6" fill="#33506e"/>
+      <circle cx="32" cy="32" r="9" fill="none" stroke="#7da9da" stroke-width="1.4"/>
+    </g>
+    <!-- ЖЁЛТЫЙ цветок: лимонные лепестки, золотистая серединка и контур -->
+    <g id="flower-yellow">
+      <g fill="#fff4bb" stroke="#c9a54d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="32" cy="15" rx="7.5" ry="11"/>
+        <ellipse cx="32" cy="15" rx="7.5" ry="11" transform="rotate(72 32 32)"/>
+        <ellipse cx="32" cy="15" rx="7.5" ry="11" transform="rotate(144 32 32)"/>
+        <ellipse cx="32" cy="15" rx="7.5" ry="11" transform="rotate(216 32 32)"/>
+        <ellipse cx="32" cy="15" rx="7.5" ry="11" transform="rotate(288 32 32)"/>
+      </g>
+      <circle cx="32" cy="32" r="6" fill="#c9a54d"/>
+      <circle cx="32" cy="32" r="9" fill="none" stroke="#e3c47e" stroke-width="1.4"/>
+    </g>
+    <!-- Бантик: тот же рисунок, что и лента над монограммой -->
+    <g id="bow">
+      <path d="M55 70 C40 40 10 20 8 8 C25 2 48 30 55 60 C62 30 85 2 102 8 C100 20 70 40 55 70Z" fill="#33506e"/>
+      <circle cx="55" cy="62" r="8" fill="#fff4bb"/>
+      <path d="M55 70 L40 80 M55 70 L70 80" stroke="#33506e" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <!-- Контурное сердечко без заливки -->
+    <g id="outline-heart" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- 1. HERO — арка на полосках, ~20 цветов, равномерно по блоку -->
+<section class="hero">
+  <div class="deco-flowers-layer" data-flowers="20"></div>
+  <div class="hero-arch">
+    <svg class="deco-flower fl-arch" viewBox="0 0 64 64" aria-hidden="true"><use href="#flower-blue"/></svg>
+    <svg class="heart-sm" viewBox="0 0 400 360" role="img" aria-label="Сердце">
+      <defs>
+        <path id="hp" d="M200 320 C80 230 30 160 30 110 C30 60 70 35 110 35 C150 35 185 60 200 90 C215 60 250 35 290 35 C330 35 370 60 370 110 C370 160 320 230 200 320 Z"/>
+      </defs>
+      <use href="#hp" fill="none" stroke="#7da9da" stroke-width="40" stroke-linecap="round" stroke-dasharray="0 17"/>
+      <use href="#hp" fill="#aacff1" stroke="#7da9da" stroke-width="30" stroke-linejoin="round"/>
+      <use href="#hp" fill="none" stroke="#dbeefb" stroke-opacity=".95" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 17"/>
+      <g transform="translate(200 178) scale(.9) translate(-200 -178)">
+        <use href="#hp" fill="none" stroke="#dbeefb" stroke-opacity=".8" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 12"/>
+      </g>
+      <g transform="translate(200 178) scale(.8) translate(-200 -178)">
+        <use href="#hp" fill="none" stroke="#7da9da" stroke-width="1.5"/>
+      </g>
+      <g transform="translate(200 178) scale(.72) translate(-200 -178)">
+        <use href="#hp" fill="#aacff1" stroke="#7da9da" stroke-width="2"/>
+      </g>
+    </svg>
+
+    <div class="names">
+      <span class="nm">Валерия</span>
+      <span class="amp">&amp;</span>
+      <span class="nm">Егор</span>
+    </div>
+
+    <div class="date-row" aria-label="Март, 20, 16:30">
+      <div class="cell"><span class="lbl">Март</span></div>
+      <div class="day">20</div>
+      <div class="cell"><span class="lbl time">16:30</span></div>
+    </div>
+
+    <div class="hero-line">Мы женимся!</div>
+  </div>
+</section>
+
+<!-- РАЗДЕЛИТЕЛЬ 1 (только сердечки) -->
+<div class="section-divider" aria-hidden="true">
+  <div class="deco-hearts-layer"></div>
+  <div class="line"></div>
+  <div class="hearts">
+    <svg viewBox="0 0 24 24"><use href="#outline-heart"/></svg>
+    <svg viewBox="0 0 24 24"><use href="#outline-heart"/></svg>
+    <svg viewBox="0 0 24 24"><use href="#outline-heart"/></svg>
+  </div>
+  <div class="line"></div>
+</div>
+
+<!-- 2. INVITE — полосатый, жёлто-синий цветок на табличке -->
+<section class="invite">
+  <div class="deco-flowers-layer" data-flowers="13"></div>
+  <div class="wrap reveal">
+    <div class="frame">
+      <svg class="deco-flower fl-plaque" viewBox="0 0 64 64" aria-hidden="true"><use href="#flower-blueyellow"/></svg>
+      <h2 id="greeting">Дорогие гости!</h2>
+      <p class="lead">С огромной радостью и трепетом в сердце мы приглашаем вас присоединиться к значимому для нас событию — дню нашей свадьбы.</p>
+      <div class="cal" aria-label="Календарь на март 2027">
+        <div class="month">Март 2027</div>
+        <div class="grid" id="cal"></div>
+      </div>
+      <div class="save">save the dat<span class="save-tail">e<svg class="deco-flower fl-letter" viewBox="0 0 64 64" aria-hidden="true"><use href="#flower-yellow"/></svg></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- РАЗДЕЛИТЕЛЬ 2 (только сердечки) -->
+<div class="section-divider" aria-hidden="true">
+  <div class="deco-hearts-layer"></div>
+  <div class="line"></div>
+  <div class="hearts">
+    <svg viewBox="0 0 24 24"><use href="#outline-heart"/></svg>
+    <svg viewBox="0 0 24 24"><use href="#outline-heart"/></svg>
+    <svg viewBox="0 0 24 24"><use href="#outline-heart"/></svg>
+  </div>
+  <div class="line"></div>
+</div>
+
+<!-- 3. PLAN — ровный лимонный, один бантик -->
+<section class="burgundy">
+  <div class="deco-hearts-layer"></div>
+  <div class="deco-flowers-layer" data-flowers="13"></div>
+  <div class="wrap reveal">
+    <svg class="deco-bow" viewBox="0 0 110 80" aria-hidden="true"><use href="#bow"/></svg>
+    <h2>План дня</h2>
+    <div class="ornament" aria-hidden="true">
+      <span class="line l"></span>
+      <svg class="rosette" viewBox="0 0 26 26"><use href="#rosette"/></svg>
+      <span class="line r"></span>
+    </div>
+    <ul class="timeline">
+      <li><span class="t">16:20</span><span class="dot"><i></i></span><span class="e">Сбор гостей</span></li>
+      <li><span class="t">16:30</span><span class="dot"><i></i></span><span class="e">Торжественная церемония</span></li>
+      <li><span class="t">17:30</span><span class="dot"><i></i></span><span class="e">Праздничный ужин</span></li>
+      <li><span class="t">22:30</span><span class="dot"><i></i></span><span class="e">Завершение вечера</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- РАЗДЕЛИТЕЛЬ 3 (только сердечки) -->
+<div class="section-divider" aria-hidden="true">
+  <div class="deco-hearts-layer"></div>
+  <div class="line"></div>
+  <div class="hearts">
+    <svg viewBox="0 0 24 24"><use href="#outline-heart"/></svg>
+    <svg viewBox="0 0 24 24"><use href="#outline-heart"/></svg>
+    <svg viewBox="0 0 24 24"><use href="#outline-heart"/></svg>
+  </div>
+  <div class="line"></div>
+</div>
+
+<!-- 4. PLACE — полосатый, полоска как в блоке 2 -->
+<section class="striped">
+  <div class="deco-flowers-layer" data-flowers="13"></div>
+  <div class="wrap reveal">
+    <h2>Место</h2>
+    <div class="ornament" aria-hidden="true">
+      <span class="line l"></span>
+      <svg class="rosette" viewBox="0 0 26 26"><use href="#rosette"/></svg>
+      <span class="line r"></span>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="kind">Сбор гостей и церемония</div>
+        <h3>Особняк Спиридонова</h3>
+        <p class="addr">Москва, Малый Гнездниковский переулок, 9, строение 1</p>
+        <a class="btn" href="https://yandex.ru/maps/?text=Москва,%20Малый%20Гнездниковский%20переулок,%209с1" target="_blank" rel="noopener">Открыть карту</a>
+      </article>
+      <article class="card">
+        <div class="kind">Праздничный ужин</div>
+        <h3>Гранд-кафе «Шануар»</h3>
+        <p class="addr">Москва, Тверской бульвар, 26</p>
+        <a class="btn" href="https://yandex.ru/maps/?text=Москва,%20Тверской%20бульвар,%2026" target="_blank" rel="noopener">Открыть карту</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- РАЗДЕЛИТЕЛЬ 4 (только сердечки) -->
+<div class="section-divider" aria-hidden="true">
+  <div class="deco-hearts-layer"></div>
+  <div class="line"></div>
+  <div class="hearts">
+    <svg viewBox="0 0 24 24"><use href="#outline-heart"/></svg>
+    <svg viewBox="0 0 24 24"><use href="#outline-heart"/></svg>
+    <svg viewBox="0 0 24 24"><use href="#outline-heart"/></svg>
+  </div>
+  <div class="line"></div>
+</div>
+
+<!-- 5. DRESS CODE — ровный лимонный, один бантик над монограммой -->
+<section class="burgundy dress">
+  <div class="deco-hearts-layer"></div>
+  <div class="deco-flowers-layer" data-flowers="13"></div>
+  <div class="wrap reveal">
+    <h2>Дресс-код</h2>
+    <div class="ornament" aria-hidden="true">
+      <span class="line l"></span>
+      <svg class="rosette" viewBox="0 0 26 26"><use href="#rosette"/></svg>
+      <span class="line r"></span>
+    </div>
+    <p>Для нас главное — Ваше присутствие! Строгого дресс-кода нет. Мы будем очень рады, если вы поддержите атмосферу нашего праздника и выберете для себя вечерний деловой стиль.</p>
+    <div class="mono-wrap">
+      <svg class="ribbon" viewBox="0 0 110 80" aria-hidden="true">
+        <path d="M55 70 C40 40 10 20 8 8 C25 2 48 30 55 60 C62 30 85 2 102 8 C100 20 70 40 55 70Z" fill="#33506e"/>
+        <circle cx="55" cy="62" r="8" fill="#fff4bb"/>
+        <path d="M55 70 L40 80 M55 70 L70 80" stroke="#33506e" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <div class="mono"><span>В &amp; Е</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div>
+    <span>&nbsp;• SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE</span>
+    <span>&nbsp;• SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE</span>
+  </div>
+</div>
+
+<!-- 6. DETAILS — полосатый, полоска как в блоке 2 -->
+<section class="striped details">
+  <div class="deco-flowers-layer" data-flowers="13"></div>
+  <div class="wrap reveal">
+    <h2>Детали</h2>
+    <div class="ornament" aria-hidden="true">
+      <span class="line l"></span>
+      <svg class="rosette" viewBox="0 0 26 26"><use href="#rosette"/></svg>
+      <span class="line r"></span>
+    </div>
+    <h3>Цветы</h3>
+    <p>Будем очень признательны, если вы воздержитесь от букетов — нам будет грустно смотреть, как они завянут во время праздника. А если очень хочется порадовать нас цветами, подарите их, пожалуйста, в горшочках — они будут напоминать нам о вас.</p>
+    <h3>Подарки</h3>
+    <p>Мы не будем оригинальными, но будем практичными. Лучший подарок для нас — это ваша денежная инвестиция в нашу молодую семью.</p>
+  </div>
+</section>
+
+<!-- ПОДВАЛ — полосатый, полоска как в блоке 2 -->
+<footer class="foot">
+  <div class="deco-flowers-layer" data-flowers="15"></div>
+  <svg class="rosette" viewBox="0 0 26 26" aria-hidden="true"><use href="#rosette"/></svg>
+  <div class="rsvp-note">Пожалуйста, напишите, сможете ли вы прийти к нам на праздник до 01.02.2027</div>
+  <div class="s">Валерия и Егор</div>
+  <small>20 | 03 | 2027</small>
+</footer>
+
+<script>
+(function () {
+  // --- КАЛЕНДАРЬ ---
+  var cal = document.getElementById('cal');
+  var year = 2027, month = 2, marked = 20;
+  var dows = ['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'];
+  var html = dows.map(function (d) { return '<div class="dow">' + d + '</div>'; }).join('');
+  var offset = (new Date(year, month, 1).getDay() + 6) % 7;
+  var days = new Date(year, month + 1, 0).getDate();
+  for (var i = 0; i < offset; i++) html += '<div class="d empty"></div>';
+  var heart = '<svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 88 C20 66 4 46 4 28 C4 14 15 4 28 4 C38 4 46 10 50 18 C54 10 62 4 72 4 C85 4 96 14 96 28 C96 46 80 66 50 88Z" fill="#33506e" stroke="#fff4bb" stroke-width="4"/></svg>';
+  for (var d = 1; d <= days; d++) {
+    if (d === marked) html += '<div class="d mark">' + heart + '<span>' + d + '</span></div>';
+    else html += '<div class="d">' + d + '</div>';
+  }
+  cal.innerHTML = html;
+
+  // --- ПЕРСОНАЛИЗАЦИЯ ИМЕНИ ---
+  // Читаем имя(ена) из ссылки. Понимаем:
+  //   ?name=Анна                     — одиночное имя
+  //   ?name=Анна%20и%20Петр          — пробелы как %20 или +
+  //   ?name=Анна%20%26%20Петр        — амперсанд, закодированный как %26
+  //   ?name=Анна & Петр              — сырой амперсанд: хвост без ключа считаем продолжением имени
+  //   ?name=Анна,%20Мария            — запятая как разделитель
+  //   ?name=Анна&name=Петр           — повторяющиеся параметры name (или names/guest/guests)
+  //   ?name=семья%20Ерофеевых        — «Дорогая семья Ерофеевых!»
+  function decodeVal(v) {
+    try { return decodeURIComponent(String(v).replace(/\+/g, '%20')); }
+    catch (e) { return String(v); }
+  }
+  function readGuestNames() {
+    var q = window.location.search || '';
+    q = q.replace(/^\?/, '');
+    if (!q) return '';
+    var vals = [], started = false;
+    q.split('&').forEach(function (piece) {
+      var eq = piece.indexOf('=');
+      var key = eq < 0 ? '' : piece.slice(0, eq).toLowerCase();
+      var val = eq < 0 ? piece : piece.slice(eq + 1);
+      var dec = decodeVal(val);
+      if (key === 'name' || key === 'names' || key === 'guest' || key === 'guests' ||
+          key === encodeURIComponent('имя') || key === encodeURIComponent('имена')) {
+        vals.push(dec); started = true;
+      } else if (started && eq < 0 && dec) {
+        // кусок после «&» без знака «=» — продолжение имени («Анна & Петр»)
+        vals.push(dec);
+      }
+    });
+    return vals.join(' и ');
+  }
+
+  var el = document.getElementById('greeting');
+  var raw = readGuestNames();
+  var name = raw.replace(/\s+/g, ' ').trim();
+  if (!name) { el.textContent = 'Дорогие гости!'; }
+  else {
+    // Семья: ?name=семья Ерофеевых → «Дорогая семья Ерофеевых!»
+    var isFamily = /(^|\s)семья\b/i.test(name);
+    var prefix;
+    if (isFamily) {
+      name = name.replace(/(^|\s)семья\b/i, '$1семья'); // нормализуем регистр слова
+      prefix = 'Дорогая';
+    } else {
+      // Множественное число: «и», «&», «+», «|» отдельным словом или запятая
+      var plural = /(^|\s)(и|&|\+|\|)(\s|$)|,/i.test(name);
+      if (plural) { prefix = 'Дорогие'; }
+      else {
+        var fn = name.split(' ')[0].toLowerCase().replace(/ё/g, 'е');
+        var maleA = ['никита','илья','данила','фома','лука','кузьма','савва','гаврила','миша','влас','ерема',
+          'дима','вова','даня','костя','леша','алеша','сеня','коля','боря','тиша','гриша','тоша','кеша','ваня','стася'];
+        var femaleSpecial = ['любовь','нинель','рахиль','юдифь'];
+        var unisexMale = ['саша','женя','слава'];
+        var last = fn.slice(-1);
+        if (femaleSpecial.indexOf(fn) > -1) prefix = 'Дорогая';
+        else if (maleA.indexOf(fn) > -1 || unisexMale.indexOf(fn) > -1) prefix = 'Дорогой';
+        else if (fn === 'валя' || fn === 'шура') prefix = 'Дорогая';
+        else if (last === 'а' || last === 'я') prefix = 'Дорогая';
+        else prefix = 'Дорогой';
+      }
+    }
+    el.textContent = prefix + ' ' + name + '!';
+  }
+
+  // --- ПОЯВЛЕНИЕ СЕКЦИЙ ПРИ СКРОЛЛЕ ---
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function (item) { io.observe(item); });
+  } else {
+    revealEls.forEach(function (item) { item.classList.add('in'); });
+  }
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // --- ПАРЯЩИЕ СЕРДЕЧКИ ---
+  // Контур без заливки, синий цвет разделителей (#33506e).
+  // Вставляются только в блоки без полосок: «План дня», «Дресс-код» и разделители.
+  if (!reduceMotion) {
+    var SVG_NS = 'http://www.w3.org/2000/svg';
+    var isMobile = window.matchMedia('(max-width: 768px)').matches;
+    var total = isMobile ? 50 : 100; // всего сердечек
+
+    var layers = Array.prototype.slice.call(document.querySelectorAll('.deco-hearts-layer'));
+    if (layers.length > 0) {
+      var bigLayers = layers.filter(function (l) { return l.closest('section'); });
+      var smallLayers = layers.filter(function (l) { return !l.closest('section'); });
+
+      var bigShare = Math.round(total * 0.46 / Math.max(bigLayers.length, 1));
+      var restShare = Math.max(Math.round((total - bigShare * bigLayers.length) / Math.max(smallLayers.length, 1)), 2);
+
+      layers.forEach(function (layer) {
+        var inBig = layer.closest('section') !== null;
+        var count = inBig ? bigShare : restShare;
+        var frag = document.createDocumentFragment();
+        for (var i = 0; i < count; i++) {
+          var s = document.createElementNS(SVG_NS, 'svg');
+          s.setAttribute('viewBox', '0 0 24 24');
+          s.setAttribute('aria-hidden', 'true');
+          s.classList.add('deco-heart');
+          var use = document.createElementNS(SVG_NS, 'use');
+          use.setAttribute('href', '#outline-heart');
+          s.appendChild(use);
+
+          var size = 10 + Math.random() * 22;
+          s.style.width = size.toFixed(1) + 'px';
+          s.style.left = (Math.random() * 94).toFixed(1) + '%';
+          s.style.top = (Math.random() * 88).toFixed(1) + '%';
+          s.style.animationDuration = (6 + Math.random() * 8).toFixed(2) + 's';
+          s.style.animationDelay = (-Math.random() * 12).toFixed(2) + 's';
+          s.style.opacity = (0.25 + Math.random() * 0.3).toFixed(2);
+
+          frag.appendChild(s);
+        }
+        layer.appendChild(frag);
+      });
+    }
+
+    // --- ПАРЯЩИЕ ЦВЕТЫ ПО ВСЕМУ САЙТУ: всего ~100 на компьютере ---
+    // Счётчик задаётся атрибутом data-flowers у слоя (разделители цветов не получают).
+    // 20 (герой) + 13×5 (блоки) + 15 (подвал) = 100.
+    // На мобильных — половина, чтобы не перегружать экран.
+    //
+    // РАСПРЕДЕЛЕНИЕ: «дрожащая сетка». Слой делится на ячейки с учётом его
+    // пропорций (ширина/высота), в центр каждой ячейки ставится один цветок
+    // с небольшим случайным смещением. Так цветы покрывают блок равномерно:
+    // и слева, и справа, и сверху, и снизу — без куч и пустых зон.
+    var fSVG_NS = 'http://www.w3.org/2000/svg';
+    var flowerKinds = ['#flower-blue', '#flower-blueyellow', '#flower-yellow'];
+    var mobileFactor = isMobile ? 0.5 : 1;
+
+    var fLayers = Array.prototype.slice.call(document.querySelectorAll('.deco-flowers-layer'));
+    fLayers.forEach(function (layer) {
+      var base = parseInt(layer.getAttribute('data-flowers'), 10) || 13;
+      var count = Math.max(Math.round(base * mobileFactor), 4);
+
+      // Пропорции слоя: сколько цветков по ширине и по высоте
+      var w = layer.clientWidth || 600;
+      var h = layer.clientHeight || 600;
+      var aspect = w / h;
+      var cols = Math.max(Math.round(Math.sqrt(count * aspect)), 1);
+      var rows = Math.max(Math.ceil(count / cols), 1);
+
+      // Небольшое случайное смещение внутри ячейки (не выбивает за края)
+      var jitterX = Math.min(60 / cols, 24); // % от ширины ячейки, максимум 24% ширины цветка
+      var jitterY = Math.min(60 / rows, 24);
+
+      var fragF = document.createDocumentFragment();
+      for (var j = 0; j < count; j++) {
+        var col = j % cols;
+        var row = Math.floor(j / cols);
+
+        var fs = document.createElementNS(fSVG_NS, 'svg');
+        fs.setAttribute('viewBox', '0 0 64 64');
+        fs.setAttribute('aria-hidden', 'true');
+        fs.classList.add('deco-f');
+        var fu = document.createElementNS(fSVG_NS, 'use');
+        fu.setAttribute('href', flowerKinds[Math.floor(Math.random() * flowerKinds.length)]);
+        fs.appendChild(fu);
+
+        var fsize = 16 + Math.random() * 30; // 16–46 px
+        var leftPct = ((col + 0.5) / cols) * 100 + (Math.random() * 2 * jitterX - jitterX);
+        var topPct = ((row + 0.5) / rows) * 100 + (Math.random() * 2 * jitterY - jitterY);
+
+        fs.style.width = fsize.toFixed(1) + 'px';
+        fs.style.left = Math.min(Math.max(leftPct, 1), 94).toFixed(1) + '%';
+        fs.style.top = Math.min(Math.max(topPct, 1), 90).toFixed(1) + '%';
+        fs.style.setProperty('--rot', (Math.random() * 70 - 35).toFixed(1) + 'deg');
+        fs.style.animationDuration = (5 + Math.random() * 7).toFixed(2) + 's';
+        fs.style.animationDelay = (-Math.random() * 10).toFixed(2) + 's';
+        fs.style.opacity = (0.3 + Math.random() * 0.4).toFixed(2);
+
+        fragF.appendChild(fs);
+      }
+      layer.appendChild(fragF);
+    });
+  }
+})();
+</script>
+</body>
+</html>
